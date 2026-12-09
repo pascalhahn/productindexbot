@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ProductIndexBot</title>
+  <style>
+    body { font: 16px/1.55 system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; background: #fff; }
+    pre { background: #f2f2f2; padding: .75rem; overflow-x: auto; }
+    nav { margin-bottom: 1.5rem; }
+    hr { margin: 2.5rem 0; border: 0; border-top: 1px solid #ccc; }
+    @media (prefers-color-scheme: dark) { body { color: #eee; background: #121212; } pre { background: #222; } a { color: #9cf; } }
+  </style>
+</head>
+<body>
+  <nav><a href="#en" hreflang="en">English</a> · <a href="#de" hreflang="de">Deutsch</a></nav>
+  <section lang="en" id="en">
+    <h1>About this crawler</h1>
+    <p>This is an automated crawler. It reads publicly available product information (names, prices, availability, pictures) from online shops for a product catalog. It is run as a private project; its operator is not named here.</p>
+    <h2>How it behaves</h2>
+    <ul>
+      <li>It obeys robots.txt (RFC 9309), including Crawl-delay.</li>
+      <li>Content that carries a reservation is not used for the catalog: a text and data mining reservation (TDMRep), or noai in a robots meta tag or an X-Robots-Tag header. It looks for these in tdmrep.json, in the headers of every response and in the meta tags of every HTML page it reads. Where it reads product data from your shop&#39;s JSON interface, it does not open the product pages, so a meta tag on a product page is not seen there; a reservation in tdmrep.json or an X-Robots-Tag header always applies. Your home page, robots.txt and policy files (such as /.well-known/tdmrep.json) are still read, because that is where these signals are found.</li>
+      <li>Pages without a reservation may be given to an AI language model to pick out the product details, and product texts are turned into search vectors (embeddings) for the catalog&#39;s search.</li>
+      <li>Product pictures are downloaded only for shops approved for the catalog, and only from the shop&#39;s own site or from picture hosts approved for that shop. A picture already stored is not downloaded again. Pictures marked noimageai are downloaded, stored and shown like any other, but never used for AI: no search vectors are made from them and they are not given to AI models.</li>
+      <li>Its own requests (pages, pictures, robots.txt and policy files) come at most one every 3 seconds per host name, or less often when that host&#39;s robots.txt sets a longer Crawl-delay, and it backs off when your server answers 429 or 503.</li>
+      <li>It comes back from time to time to keep prices and availability current, with conditional requests (If-None-Match, If-Modified-Since) where your server supports them.</li>
+      <li>Occasionally a page is loaded in a browser, for content that only appears with JavaScript. The browser then also loads that page&#39;s own resources (scripts, styles, pictures), as any visitor&#39;s browser does; those are not counted in the pace above.</li>
+      <li>It does not log in, does not fill in forms and does not try to get around access controls, paywalls or bot protection.</li>
+      <li>It names itself in every request with the user agent below.</li>
+    </ul>
+    <h2>What is stored</h2>
+    <p>The product information as your shop publishes it, copies of its product pictures in several sizes (re-encoded, without metadata such as EXIF), and the policy files and signals read on your site (robots.txt, rights reservations, the terms page). For a listed shop it is kept while the shop is listed. Where a shop&#39;s pictures are linked instead of copied, no copy is kept and visitors&#39; browsers load them from where the shop publishes them. For a shop that is not listed (declined, or never approved), what was collected on its site is deleted 30 days after its last check; only its address and status are kept. Everything is removed on request.</p>
+    <h2>User agent</h2>
+    <p>Every request carries this user agent:</p>
+    <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
+    <h2>How to block it</h2>
+    <p>Add these lines to your robots.txt to stop it on your whole site:</p>
+    <pre><code>User-agent: ProductIndexBot
+Disallow: /</code></pre>
+    <p>To exclude only some areas, use Disallow lines with those paths instead. Changes are picked up within 24 hours.</p>
+    <h2>Removal</h2>
+    <p>To have your shop removed, write to <a href="mailto:prodcrawl@lxd.bz">prodcrawl@lxd.bz</a>. A removal request deletes everything collected from your site, including the stored copies of your pictures, and blocks your site from being collected again.</p>
+    <p>Questions are welcome at the same address.</p>
+  </section>
+  <hr>
+  <section lang="de" id="de">
+    <h1>Über diesen Crawler</h1>
+    <p>Dies ist ein automatischer Crawler. Er liest öffentlich zugängliche Produktinformationen (Namen, Preise, Verfügbarkeit, Bilder) aus Onlineshops für einen Produktkatalog. Er wird als privates Projekt betrieben; der Betreiber wird hier nicht genannt.</p>
+    <h2>Wie er sich verhält</h2>
+    <ul>
+      <li>Er befolgt die robots.txt (RFC 9309), einschließlich Crawl-delay.</li>
+      <li>Inhalte mit einem Nutzungsvorbehalt werden für den Katalog nicht verwendet: ein Vorbehalt für Text- und Data-Mining (TDMRep) oder noai in einem Robots-Meta-Tag oder einem X-Robots-Tag-Header. Er sucht diese Angaben in der tdmrep.json, in den Headern jeder Antwort und in den Meta-Tags jeder HTML-Seite, die er liest. Wo er Produktdaten über die JSON-Schnittstelle Ihres Shops liest, öffnet er die Produktseiten nicht; ein Meta-Tag auf einer Produktseite wird dort also nicht gesehen. Ein Vorbehalt in der tdmrep.json oder in einem X-Robots-Tag-Header gilt immer. Ihre Startseite, die robots.txt und Richtliniendateien (etwa /.well-known/tdmrep.json) werden dennoch gelesen, weil dort diese Angaben stehen.</li>
+      <li>Seiten ohne Vorbehalt können einem KI-Sprachmodell übergeben werden, um die Produktangaben herauszulesen, und Produkttexte werden für die Suche im Katalog in Suchvektoren (Embeddings) umgewandelt.</li>
+      <li>Produktbilder lädt er nur für Shops herunter, die für den Katalog freigegeben wurden, und nur von der Website des Shops selbst oder von Bild-Hosts, die für diesen Shop freigegeben wurden. Ein bereits gespeichertes Bild wird nicht erneut heruntergeladen. Bilder mit noimageai werden wie alle anderen heruntergeladen, gespeichert und angezeigt, aber nie für KI verwendet: Aus ihnen werden keine Suchvektoren erstellt, und sie werden keinem KI-Modell übergeben.</li>
+      <li>Seine eigenen Anfragen (Seiten, Bilder, robots.txt und Richtliniendateien) erfolgen je Hostname höchstens einmal alle 3 Sekunden, seltener, wenn die robots.txt dieses Hosts ein längeres Crawl-delay angibt, und er pausiert, wenn Ihr Server mit 429 oder 503 antwortet.</li>
+      <li>Er kommt von Zeit zu Zeit wieder, um Preise und Verfügbarkeit aktuell zu halten, und sendet dabei bedingte Anfragen (If-None-Match, If-Modified-Since), wo Ihr Server sie unterstützt.</li>
+      <li>Gelegentlich wird eine Seite in einem Browser geladen, für Inhalte, die nur mit JavaScript erscheinen. Der Browser lädt dann auch die eigenen Ressourcen dieser Seite (Skripte, Stylesheets, Bilder), wie der Browser jedes Besuchers; diese sind im genannten Takt nicht mitgezählt.</li>
+      <li>Er meldet sich nicht an, füllt keine Formulare aus und versucht nicht, Zugangskontrollen, Bezahlschranken oder Bot-Schutz zu umgehen.</li>
+      <li>Er nennt sich in jeder Anfrage mit dem unten stehenden User-Agent.</li>
+    </ul>
+    <h2>Was gespeichert wird</h2>
+    <p>Die Produktinformationen so, wie Ihr Shop sie veröffentlicht, Kopien seiner Produktbilder in mehreren Größen (neu kodiert, ohne Metadaten wie EXIF) und die auf Ihrer Website gelesenen Richtliniendateien und Angaben (robots.txt, Nutzungsvorbehalte, die AGB-Seite). Bei einem aufgeführten Shop werden sie aufbewahrt, solange er aufgeführt ist. Werden die Bilder eines Shops verlinkt statt kopiert, wird keine Kopie aufbewahrt, und die Browser der Besucher laden sie von dort, wo der Shop sie veröffentlicht. Bei einem Shop, der nicht aufgeführt ist (abgelehnt oder nie freigegeben), wird das auf seiner Website Erfasste 30 Tage nach der letzten Prüfung gelöscht; nur seine Adresse und sein Status bleiben. Auf Anfrage wird alles entfernt.</p>
+    <h2>User-Agent</h2>
+    <p>Jede Anfrage trägt diesen User-Agent:</p>
+    <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
+    <h2>So sperren Sie ihn</h2>
+    <p>Tragen Sie diese Zeilen in Ihre robots.txt ein, um ihn auf der ganzen Website zu sperren:</p>
+    <pre><code>User-agent: ProductIndexBot
+Disallow: /</code></pre>
+    <p>Um nur einzelne Bereiche auszuschließen, verwenden Sie stattdessen Disallow-Zeilen mit diesen Pfaden. Änderungen werden innerhalb von 24 Stunden berücksichtigt.</p>
+    <h2>Entfernung</h2>
+    <p>Wenn Ihr Shop entfernt werden soll, schreiben Sie an <a href="mailto:prodcrawl@lxd.bz">prodcrawl@lxd.bz</a>. Eine Anfrage auf Entfernung löscht alles, was von Ihrer Website gesammelt wurde, einschließlich der gespeicherten Kopien Ihrer Bilder, und sperrt Ihre Website für jede weitere Erfassung.</p>
+    <p>Fragen beantworten wir gern unter derselben Adresse.</p>
+  </section>
+</body>
+</html>
