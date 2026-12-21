@@ -36,8 +36,9 @@
     <h2>What is stored</h2>
     <p>The product information as your shop publishes it, copies of its product pictures in several sizes (re-encoded, without metadata such as EXIF), and the policy files and signals read on your site (robots.txt, rights reservations, the terms page). For a listed shop it is kept while the shop is listed. Where a shop&#39;s pictures are linked instead of copied, no copy is kept and visitors&#39; browsers load them from where the shop publishes them. For a shop that is not listed (declined, or never approved), what was collected on its site is deleted 30 days after its last check; only its address and status are kept. Everything is removed on request.</p>
     <h2>User agent</h2>
-    <p>Every request carries this user agent:</p>
+    <p>Its requests carry this user agent:</p>
     <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
+    <p>Where a shop has assigned this crawler an identifier of its own, the crawler uses that identifier instead of this user agent when it collects that shop&#39;s catalog from the shop&#39;s own sites, and nowhere else.</p>
     <h2>How to block it</h2>
     <p>Add these lines to your robots.txt to stop it on your whole site:</p>
     <pre><code>User-agent: ProductIndexBot
@@ -68,8 +69,9 @@ Disallow: /</code></pre>
     <h2>Was gespeichert wird</h2>
     <p>Die Produktinformationen so, wie Ihr Shop sie veröffentlicht, Kopien seiner Produktbilder in mehreren Größen (neu kodiert, ohne Metadaten wie EXIF) und die auf Ihrer Website gelesenen Richtliniendateien und Angaben (robots.txt, Nutzungsvorbehalte, die AGB-Seite). Bei einem aufgeführten Shop werden sie aufbewahrt, solange er aufgeführt ist. Werden die Bilder eines Shops verlinkt statt kopiert, wird keine Kopie aufbewahrt, und die Browser der Besucher laden sie von dort, wo der Shop sie veröffentlicht. Bei einem Shop, der nicht aufgeführt ist (abgelehnt oder nie freigegeben), wird das auf seiner Website Erfasste 30 Tage nach der letzten Prüfung gelöscht; nur seine Adresse und sein Status bleiben. Auf Anfrage wird alles entfernt.</p>
     <h2>User-Agent</h2>
-    <p>Jede Anfrage trägt diesen User-Agent:</p>
+    <p>Seine Anfragen tragen diesen User-Agent:</p>
     <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
+    <p>Hat ein Shop diesem Crawler eine eigene Kennung zugewiesen, verwendet der Crawler diese Kennung statt dieses User-Agents, wenn er den Katalog dieses Shops von dessen eigenen Websites abruft, und nirgends sonst.</p>
     <h2>So sperren Sie ihn</h2>
     <p>Tragen Sie diese Zeilen in Ihre robots.txt ein, um ihn auf der ganzen Website zu sperren:</p>
     <pre><code>User-agent: ProductIndexBot
