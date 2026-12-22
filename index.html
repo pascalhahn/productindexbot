@@ -38,7 +38,7 @@
     <h2>User agent</h2>
     <p>Its requests carry this user agent:</p>
     <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
-    <p>Where a shop has assigned this crawler an identifier of its own, the crawler uses that identifier instead of this user agent when it collects that shop&#39;s catalog from the shop&#39;s own sites, and nowhere else.</p>
+    <p>Where a shop has assigned this crawler an identifier of its own, the crawler uses that identifier instead of this user agent when it collects that shop&#39;s catalog from the shop&#39;s own sites, and nowhere else. When it loads such a shop&#39;s page in a browser, the browser itself reaches nothing: the crawler makes each of the page&#39;s requests itself, only those for the page, the frames it embeds, and their scripts and data on the shop&#39;s own sites, each with that identifier and counted in the pace above, and the page loads nothing from other sites.</p>
     <h2>How to block it</h2>
     <p>Add these lines to your robots.txt to stop it on your whole site:</p>
     <pre><code>User-agent: ProductIndexBot
@@ -71,7 +71,7 @@ Disallow: /</code></pre>
     <h2>User-Agent</h2>
     <p>Seine Anfragen tragen diesen User-Agent:</p>
     <pre><code>ProductIndexBot/1.0 (+https://pascalhahn.github.io/productindexbot/)</code></pre>
-    <p>Hat ein Shop diesem Crawler eine eigene Kennung zugewiesen, verwendet der Crawler diese Kennung statt dieses User-Agents, wenn er den Katalog dieses Shops von dessen eigenen Websites abruft, und nirgends sonst.</p>
+    <p>Hat ein Shop diesem Crawler eine eigene Kennung zugewiesen, verwendet der Crawler diese Kennung statt dieses User-Agents, wenn er den Katalog dieses Shops von dessen eigenen Websites abruft, und nirgends sonst. Lädt er eine Seite eines solchen Shops in einem Browser, erreicht der Browser selbst nichts: Der Crawler stellt jede Anfrage der Seite selbst, nur die nach der Seite, den von ihr eingebetteten Frames und deren Skripten und Daten auf den eigenen Websites des Shops, jede mit dieser Kennung und im genannten Takt mitgezählt, und die Seite lädt nichts von anderen Websites.</p>
     <h2>So sperren Sie ihn</h2>
     <p>Tragen Sie diese Zeilen in Ihre robots.txt ein, um ihn auf der ganzen Website zu sperren:</p>
     <pre><code>User-agent: ProductIndexBot
